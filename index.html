@@ -12,14 +12,14 @@ h1{margin:0 0 7px;font-size:27px}
 .hero-head{display:flex;align-items:center;gap:20px}.hero-title{flex:1;min-width:0}.brand-logo{display:block;flex:0 0 auto;width:86px;height:86px;object-fit:contain;margin:0;background:#fff;border-radius:50%;padding:4px;box-shadow:0 4px 12px #0002}
 @media(max-width:760px){.hero-head{gap:12px}.brand-logo{width:68px;height:68px}.hero-title h1{font-size:22px}}
 @media print{.brand-logo{width:58px;height:58px;margin:0;box-shadow:none;padding:2px}.hero-head{gap:12px}.hero-title h1{font-size:15px!important}}
-.hero h1 small{display:block;font-size:17px;font-weight:500;margin-top:5px;opacity:.92}.hero p{margin:0;opacity:.92}.simulation-meta{margin-top:10px;font-size:12px;opacity:.9}.signature-line{display:inline-block;min-width:220px;margin-left:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 4px 15px #1018280a}.full{grid-column:1/-1}h2{font-size:18px;margin:0 0 14px}
+.hero h1 small{display:block;font-size:17px;font-weight:500;margin-top:5px;opacity:.92}.hero p{margin:0;opacity:.92}.simulation-meta{margin-top:10px;font-size:12px;opacity:.9}.signature-line{display:inline-block;min-width:220px;margin-left:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 4px 15px #1018280a}.full{grid-column:1/-1}.side-by-side{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:0;align-items:start}.side-by-side .card{min-width:0;width:100%}h2{font-size:18px;margin:0 0 14px}
 label{font-size:13px;font-weight:650;display:block;margin:11px 0 5px}input,select{width:100%;padding:10px 11px;border:1px solid #cfd5df;border-radius:8px;font-size:14px;background:#fff}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint,.note{font-size:12px;color:var(--muted);line-height:1.5}.check{display:flex;align-items:center;gap:8px;margin:12px 0}.check input{width:auto}
 button{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer}.secondary{background:#eef2f7;color:#344054}.actions{display:flex;gap:10px;margin-top:17px}
 .results{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.metric{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fafbfc}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:19px;margin-top:4px}.metric small{display:block;color:var(--muted);margin-top:4px}.total{background:var(--soft);border-color:#c9dcff}.total strong{color:var(--blue)}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:17px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
 .warning{background:var(--warn);border:1px solid #f0d18d;border-radius:9px;padding:12px;margin-top:15px;font-size:12px;line-height:1.5}.ok{color:var(--green);font-weight:700}
 .detail{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:15px;font-size:13px;line-height:1.6}.hidden{display:none}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.results{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
+@media(max-width:760px){.side-by-side{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.full{grid-column:auto}.results{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
 </style>
 
 
@@ -227,7 +227,7 @@ Simulador de compensação por cessação de contrato de trabalho
 </div>
 <div class="row">
 <div><label>Outras componentes retributivas para férias (€)</label><input id="extras" type="number" min="0" step=".01"></div>
-<div><label>Dias de férias anuais</label><input id="vacDays" type="number" min="1" step="1" value="22"></div>
+<div><label>Dias de férias anuais</label><input id="vacDays" type="number" min="1" step="1"></div>
 </div>
 <div class="row">
 <div><label>RMMG aplicável à cessação (€) — para limites da compensação</label><input id="rmmg" type="number" min="0" step=".01"></div>
@@ -287,21 +287,21 @@ Simulador de compensação por cessação de contrato de trabalho
 <input id="trainingWeeklyHours" type="number" min="1" step=".01" value="40">
 </div>
 <div>
-<label>N.º de Horas de Formação Ministradas nos Últimos 5 Anos</label>
-<div class="hint">Em regra, 40 horas/ano. No ano da cessação é calculado o proporcional ao tempo de trabalho efetivo.</div>
+<label>Horas de formação ministradas por ano (2023–2027)</label>
+<div class="hint">Indique as horas efetivamente ministradas em cada ano. O simulador considera o período de 2023 a 2027 e apura as horas devidas apenas nos anos abrangidos pelo contrato.</div>
 </div>
 </div>
 
 <div class="row">
-<div><label>2022 (horas)</label><input id="training2022" type="number" min="0" step=".01" value="0"></div>
 <div><label>2023 (horas)</label><input id="training2023" type="number" min="0" step=".01" value="0"></div>
-</div>
-<div class="row">
 <div><label>2024 (horas)</label><input id="training2024" type="number" min="0" step=".01" value="0"></div>
-<div><label>2025 (horas)</label><input id="training2025" type="number" min="0" step=".01" value="0"></div>
 </div>
 <div class="row">
+<div><label>2025 (horas)</label><input id="training2025" type="number" min="0" step=".01" value="0"></div>
 <div><label>2026 (horas)</label><input id="training2026" type="number" min="0" step=".01" value="0"></div>
+</div>
+<div class="row">
+<div><label>2027 (horas)</label><input id="training2027" type="number" min="0" step=".01" value="0"></div>
 <div>
 <label>Neste período usufruiu do estatuto trabalhador-estudante?</label>
 <select id="studentWorker">
@@ -320,11 +320,24 @@ Simulador de compensação por cessação de contrato de trabalho
 <div class="metric"><span>Período considerado</span><strong id="trainingPeriod">—</strong></div>
 </div>
 
-<div class="detail" id="trainingLogic">Preencha os dados do contrato e clique em "Calcular acerto".</div>
+
 <div class="note" style="margin-top:10px">
   <b>Nota:</b> as horas de dispensa ao abrigo do estatuto trabalhador-estudante podem contar para o cumprimento do mínimo de formação. Como o campo apresentado é apenas Sim/Não, esta versão não presume automaticamente um número de horas de dispensa; se marcar “Sim”, o resultado sinaliza que essas horas devem ser confirmadas/documentadas.
 </div>
 </section>
+
+<section class="card">
+<h2>Direitos no ano de admissão</h2>
+<p class="hint">Resumo dos direitos proporcionais ao período entre a data de admissão e 31 de dezembro do ano de entrada.</p>
+<div class="results" style="grid-template-columns:1fr">
+<div class="metric"><span>Férias no ano de admissão</span><strong id="admissionVacDays">—</strong><small id="admissionVacFormula">Dias de férias proporcionais</small></div>
+<div class="metric"><span>Subsídio de férias do ano de admissão</span><strong id="admissionVacSub">—</strong><small id="admissionVacSubDays">Dias proporcionais: —</small></div>
+<div class="metric"><span>Subsídio de Natal do ano de admissão</span><strong id="admissionChristmas">—</strong><small id="admissionChristmasDays">Dias proporcionais: —</small></div>
+</div>
+<div class="detail" id="admissionYearLogic">Preencha as datas e a retribuição e clique em “Calcular acerto”.</div>
+</section>
+
+<div class="side-by-side">
 <section class="card">
 <h2>3. Suspensão por doença</h2>
 <div class="check"><input id="hasSusp" type="checkbox" onchange="toggleSusp()"><label for="hasSusp" style="margin:0">Existiu impedimento prolongado / suspensão por doença?</label></div>
@@ -336,27 +349,30 @@ Simulador de compensação por cessação de contrato de trabalho
 <div class="hint">Se a suspensão termina apenas com a cessação, deixe a data de fim em branco. O simulador considera como suspensão relevante o impedimento prolongado nos termos do art. 296.º.</div>
 </div>
 <div class="row">
-<div><label>Férias já gozadas do direito vencido (dias)</label><input id="vacTakenDays" type="number" min="0" step=".01"></div>
-<div><label>Férias proporcionais já gozadas no ano (dias)</label><input id="propTakenDays" type="number" min="0" step=".01"></div>
+<div><label>Férias já gozadas do direito vencido (ano anterior) — dias</label><input id="vacTakenDays" type="number" min="0" step=".01"></div>
+<div><label>Férias proporcionais já gozadas no ano da cessação — dias</label><input id="propTakenDays" type="number" min="0" step=".01"></div>
 </div>
 <div class="row">
-<div><label>Subsídio de férias vencido já pago (€)</label><input id="vacSubPaid" type="number" min="0" step=".01"></div>
-</div>
-<div class="row">
-<div><label>Subsídio de férias proporcional já pago (€)</label><input id="propSubPaid" type="number" min="0" step=".01"></div>
-<div></div>
+<div><label>Subsídio de férias do direito vencido já recebido (€)</label><input id="vacSubPaid" type="number" min="0" step=".01"><div class="hint">Valor já pago relativo às férias adquiridas no ano anterior.</div></div>
+<div><label>Subsídio de férias proporcional do ano da cessação já recebido (€)</label><input id="propSubPaid" type="number" min="0" step=".01"><div class="hint">Valor já pago relativo aos dias de contrato do ano da cessação.</div></div>
 </div>
 <div class="actions"><button onclick="calculate()">Calcular acerto</button><button class="secondary" onclick="resetForm()">Limpar</button><button class="secondary" onclick="printPage()">🖨️ Imprimir</button></div>
+<div class="detail" id="trainingLogic">Preencha os dados do contrato e clique em "Calcular acerto".</div>
 </section>
+
+ 
+
+
+</div>
 
 <section class="card full">
 <h2>4. Férias — cálculo dos dias</h2>
 <div class="results">
-<div class="metric"><span>Férias vencidas (direito)</span><strong id="earnedDays">—</strong></div>
-<div class="metric"><span>Férias vencidas já gozadas</span><strong id="takenDays">—</strong></div>
+<div class="metric"><span id="earnedDaysLabel">Férias vencidas (direito)</span><strong id="earnedDays">—</strong></div>
+<div class="metric"><span id="takenDaysLabel">Férias vencidas já gozadas</span><strong id="takenDays">—</strong></div>
 <div class="metric total"><span id="unusedDaysLabel">Férias vencidas não gozadas</span><strong id="unusedDays">—</strong></div>
-<div class="metric"><span>Férias proporcionais do ano</span><strong id="propDays">—</strong></div>
-<div class="metric"><span>Proporcionais já gozados</span><strong id="propTaken">—</strong></div>
+<div class="metric"><span id="propDaysLabel">Férias proporcionais do ano</span><strong id="propDays">—</strong></div>
+<div class="metric"><span id="propTakenLabel">Proporcionais já gozados</span><strong id="propTaken">—</strong></div>
 <div class="metric total"><span id="propBalanceLabel">Proporcionais ainda devidos</span><strong id="propBalanceDays">—</strong></div>
 </div>
 <div class="detail" id="logic">Preencha os dados do contrato e clique em "Calcular acerto".</div>
@@ -369,7 +385,6 @@ Simulador de compensação por cessação de contrato de trabalho
 <div class="metric"><span>Subsídio de férias — vencido</span><strong id="vacSubBalance">—</strong></div>
 <div class="metric"><span>Retribuição — férias proporcionais</span><strong id="propVacValue">—</strong></div>
 <div class="metric"><span>Subsídio de férias — proporcional</span><strong id="propSubValue">—</strong></div>
-<div class="metric"><span>Subsídio de férias pago em excesso (a devolver)</span><strong id="propSubRefund">—</strong></div>
 <div class="metric"><span>Subsídio de Natal</span><strong id="christmas">—</strong></div>
 <div class="metric"><span>Créditos de formação não ministrada</span><strong id="trainingValueSummary">—</strong></div>
 </div>
@@ -383,18 +398,17 @@ Simulador de compensação por cessação de contrato de trabalho
 <thead><tr><th>Parcela</th><th>Valor</th><th>Observação</th></tr></thead>
 <tbody>
 <tr><td>Retribuição vencida</td><td id="t1">—</td><td>Tempo efetivamente retribuído</td></tr>
-<tr><td>Férias vencidas não gozadas</td><td id="t2">—</td><td>Após abatimento das férias gozadas/pagas</td></tr>
+<tr><td id="t2Label">Férias vencidas não gozadas</td><td id="t2">—</td><td id="t2Obs">Direito adquirido no ano anterior ao da cessação</td></tr>
 <tr><td>Subsídio de férias vencido</td><td id="t3">—</td><td>Após abatimento do já pago</td></tr>
-<tr><td>Férias proporcionais</td><td id="t4">—</td><td>Saldo ainda devido</td></tr>
-<tr><td>Subsídio de férias proporcional</td><td id="t5">—</td><td>Saldo ainda devido, após dedução do já pago</td></tr>
-<tr><td>Subsídio de férias proporcional pago em excesso</td><td id="t9">—</td><td>Diferença potencial a devolver; confirmar enquadramento antes de exigir restituição</td></tr>
+<tr><td id="t4Label">Férias proporcionais</td><td id="t4">—</td><td id="t4Obs">Direito relativo ao trabalho prestado no ano da cessação</td></tr>
+<tr><td>Subsídio de férias proporcional</td><td id="t5">—</td><td>Saldo ainda devido</td></tr>
 <tr><td>Subsídio de Natal</td><td id="t6">—</td><td>Proporcional ao tempo de serviço</td></tr>
 <tr><td>Compensação / indemnização</td><td id="t7">—</td><td id="compObservation">Selecione o motivo da cessação</td></tr>
 <tr><td>Créditos de formação não ministrada</td><td id="t8">—</td><td>Art. 134.º — horas de formação devidas não proporcionadas / crédito de horas</td></tr>
 </tbody>
 </table>
 
-<div class="detail"><b>Fórmula dos proporcionais:</b> vencimento ÷ número de dias do ano × dias efetivamente trabalhados. Em 2026: vencimento ÷ 365 × dias de serviço efetivo. As férias vencidas são calculadas separadamente: vencimento ÷ 22 × dias de férias vencidas não gozadas.</div>
+<div class="detail"><b>Como ler os anos:</b> as férias vencidas respeitam ao trabalho prestado no ano anterior ao da cessação (direito adquirido em 1 de janeiro do ano da cessação); as férias proporcionais respeitam ao trabalho prestado no próprio ano da cessação. Os dias e os valores destas duas parcelas são apresentados separadamente.</div>
 <div class="warning"><b>Importante:</b> esta versão separa expressamente os dias de férias vencidos dos proporcionais. O período de suspensão por doença não é tratado como “dias trabalhados” para o subsídio de Natal: o art. 263.º manda atender ao tempo de serviço prestado. Já no regime de férias, o art. 245.º tem uma regra especial quando a cessação ocorre após impedimento prolongado. O cálculo deve ser validado para o caso concreto e eventual instrumento de regulamentação coletiva.</div>
 <div class="note" style="margin-top:12px">Base legal consultada: Código do Trabalho, arts. 237.º, 239.º, 245.º, 263.º, 264.º e 296.º. citeturn0search9turn0search5turn0search1turn0search0turn0search8</div>
 </section>
@@ -445,7 +459,7 @@ function trainingYearDueHours(year, adm, term, contractType, hasSusp, ss, se){
 function calculateTraining(adm,term,contractType,hasSusp,ss,se){
   const weekly=Math.max(1,v('trainingWeeklyHours')||40);
   const currentYear=Number(term.slice(0,4));
-  const years=[currentYear-4,currentYear-3,currentYear-2,currentYear-1,currentYear];
+  const years=[2023,2024,2025,2026,2027];
   let totalDue=0, totalProvided=0;
   const rows=[];
   for(const year of years){
@@ -470,7 +484,7 @@ function calculate(){
  if(dateUTC(term)<dateUTC(adm)){alert('A cessação não pode ser anterior à admissão.');return}
 
  const monthly=v('salary')+v('diut')+v('extras');
- const vacAnnual=v('vacDays')||22;
+ const vacAnnual=v('vacDays');
  const y=term.slice(0,4), yearStart=y+'-01-01';
 
  const has=document.getElementById('hasSusp').checked;
@@ -480,6 +494,20 @@ function calculate(){
  if(has && !se) se=term;
 
  const contractType=document.getElementById('contractType').value;
+ const admissionYear=Number(adm.slice(0,4));
+ const terminationYear=Number(y);
+ const earnedYear=admissionYear===terminationYear?admissionYear:terminationYear-1;
+ const earnedCaption=admissionYear===terminationYear?`Dias de férias no ano de admissão (${earnedYear})`:admissionYear===earnedYear?`Dias de férias no ano de admissão (${earnedYear})`:`Férias vencidas — direito relativo a ${earnedYear}`;
+ document.getElementById('earnedDaysLabel').textContent=earnedCaption;
+ document.getElementById('takenDaysLabel').textContent=admissionYear===earnedYear||admissionYear===terminationYear?`Férias desse direito já gozadas (${earnedYear})`:`Férias do direito vencido já gozadas (${earnedYear})`;
+ document.getElementById('unusedDaysLabel').textContent=admissionYear===earnedYear||admissionYear===terminationYear?`Férias desse direito não gozadas (${earnedYear})`:`Férias do direito vencido não gozadas (${earnedYear})`;
+ document.getElementById('propDaysLabel').textContent=`Férias proporcionais — trabalho em ${terminationYear}`;
+ document.getElementById('propTakenLabel').textContent=`Proporcionais de ${terminationYear} já gozados`;
+ document.getElementById('propBalanceLabel').textContent=`Proporcionais de ${terminationYear} ainda devidos`;
+ document.getElementById('t2Label').textContent=admissionYear===earnedYear?`Férias do ano de admissão — ${earnedYear}`:admissionYear===terminationYear?`Férias do ano de admissão — ${earnedYear}`:`Férias vencidas não gozadas — direito de ${earnedYear}`;
+ document.getElementById('t2Obs').textContent=admissionYear===earnedYear||admissionYear===terminationYear?`Direito de férias gerado no ano de admissão (${earnedYear}).`:`Direito adquirido pelo trabalho prestado em ${earnedYear}; gozo previsto no ano seguinte.`;
+ document.getElementById('t4Label').textContent=`Férias proporcionais — ano ${terminationYear}`;
+ document.getElementById('t4Obs').textContent=`Direito gerado pelo trabalho prestado entre 1 de janeiro e ${term} de ${terminationYear}.`;
  const training=calculateTraining(adm,term,contractType,has,ss,se);
 
  const takenDays=Math.max(0,v('vacTakenDays'));
@@ -515,106 +543,33 @@ function calculate(){
 
  // Exclude suspension days from the effective-service window.
  if(has && ss){
-   const overlap=overlapDays(serviceStart,serviceEnd,ss,se);
+   const overlap=overlapDays(yearStart,term,ss,se);
    serviceDays=Math.max(0,serviceDays-overlap);
  }
 
- const yearLen=daysInYear(y);
+ const yearLen=(Number(y)%4===0?366:365);
 
- // Apuramento anual das férias, incluindo o limite do art. 245.º, n.º 3,
- // quando a cessação ocorre no ano civil seguinte ao da admissão.
- const vacationYearLines=[];
- const admissionYear=Number(adm.slice(0,4));
- const terminationYear=Number(y);
- // Contar apenas meses civis completos de contrato no ano de admissão.
- // Ex.: admissão em 10/03/2025 e contrato até 31/12/2025 = abril a dezembro (9 meses).
- const daysInMonth=(year, monthIndex)=>new Date(Date.UTC(year, monthIndex+1, 0)).getUTCDate();
- let admissionMonthCount=0;
- for(let monthIndex=0; monthIndex<12; monthIndex++){
-   const monthStart=`${admissionYear}-${String(monthIndex+1).padStart(2,'0')}-01`;
-   const monthEnd=`${admissionYear}-${String(monthIndex+1).padStart(2,'0')}-${String(daysInMonth(admissionYear,monthIndex)).padStart(2,'0')}`;
-   if(dateUTC(monthStart)>=dateUTC(adm) && dateUTC(monthEnd)<=dateUTC(term)) admissionMonthCount++;
- }
- const admissionYearEntitlement=Math.min(20, 2*admissionMonthCount);
-
- // Regra especial definida para este simulador: se a suspensão prolongada
- // termina no ano da cessação, atribuir 2 dias por cada mês civil completo
- // posterior ao fim da suspensão, até ao limite de 20 dias.
- const suspensionEndsInTerminationYear = !!(has && ss && se &&
-   Number(ss.slice(0,4)) < terminationYear &&
-   Number(se.slice(0,4)) === terminationYear &&
-   dateUTC(se) <= dateUTC(term));
- let returnYearMonthCount=0;
- if(suspensionEndsInTerminationYear){
-   for(let monthIndex=0; monthIndex<12; monthIndex++){
-     const monthStart=`${terminationYear}-${String(monthIndex+1).padStart(2,'0')}-01`;
-     const monthEnd=`${terminationYear}-${String(monthIndex+1).padStart(2,'0')}-${String(daysInMonth(terminationYear,monthIndex)).padStart(2,'0')}`;
-     if(dateUTC(monthStart)>dateUTC(se) && dateUTC(monthEnd)<=dateUTC(term)) returnYearMonthCount++;
-   }
- }
- const returnYearEntitlement=Math.min(20,2*returnYearMonthCount);
-
- // Verifica se a suspensão cobriu todo o ano civil anterior à cessação.
- const suspensionCoversPriorCalendarYear = !!(has && ss && se &&
-   dateUTC(ss) <= dateUTC(`${terminationYear-1}-01-01`) &&
-   dateUTC(se) >= dateUTC(`${terminationYear-1}-12-31`));
-
- let totalContractVacationCap=vacAnnual*days(adm,term)/365;
- if(has && ss){
-   totalContractVacationCap=Math.max(0,totalContractVacationCap-overlapDays(adm,term,ss,se)*vacAnnual/365);
- }
- let terminationYearEntitlement=0;
- if(terminationYear===admissionYear){
-   terminationYearEntitlement=admissionYearEntitlement;
- } else if(terminationYear===admissionYear+1){
-   terminationYearEntitlement=Math.max(0,totalContractVacationCap-admissionYearEntitlement);
- } else {
-   terminationYearEntitlement=vacAnnual*serviceDays/yearLen;
- }
- for(let vacationYear=admissionYear; vacationYear<=terminationYear; vacationYear++){
-   let entitlement, description;
-   if(vacationYear===terminationYear-1 && suspensionCoversPriorCalendarYear){
-     entitlement=0;
-     description='sem direito anual por suspensão prolongada durante todo o ano';
-   } else if(vacationYear===admissionYear){
-     entitlement=admissionYearEntitlement;
-     description='proporcional no ano de admissão (2 dias por mês, máximo 20)';
-   } else if(vacationYear===terminationYear && suspensionEndsInTerminationYear){
-     entitlement=returnYearEntitlement;
-     description='ano do regresso após suspensão prolongada: 2 dias por mês completo, máximo 20';
-   } else if(vacationYear===terminationYear && vacationYear===admissionYear+1){
-     entitlement=terminationYearEntitlement;
-     description='proporcional, limitado pelo total do contrato (art. 245.º, n.º 3)';
-   } else if(vacationYear===terminationYear){
-     entitlement=terminationYearEntitlement;
-     description='proporcional ao serviço no ano da cessação';
-   } else {
-     entitlement=vacAnnual;
-     description='direito anual';
-   }
-   vacationYearLines.push(`<b>${vacationYear}:</b> ${num(entitlement)} dias (${description})`);
- }
- const vacationYearBreakdown=vacationYearLines.join('<br>');
-
- let earnedDays;
- if(suspensionCoversPriorCalendarYear){
-   earnedDays=0;
- } else if(terminationYear===admissionYear){
-   earnedDays=admissionYearEntitlement;
- } else if(terminationYear===admissionYear+1){
-   earnedDays=admissionYearEntitlement;
- } else {
+ // Vencidas: in a normal multi-year contract, full annual entitlement is already vested.
+ // If the contract started in the same year, there is no prior-year 22-day bucket.
+ let earnedDays=0;
+ if(adm.slice(0,4)!==y){
    earnedDays=vacAnnual;
+ } else {
+   // First-year / contract <= 12 months: proportional entitlement.
+   earnedDays=Math.min(vacAnnual, vacAnnual*serviceDays/yearLen);
  }
- const vestedEntitlement=Math.max(0,earnedDays);
- const unusedDays=Math.min(vestedEntitlement, Math.max(0,vestedEntitlement-takenDays));
- const vestedExcessDays=Math.max(0,takenDays-vestedEntitlement);
 
- // No ano civil seguinte ao da admissão, o total de férias do contrato
- // não pode exceder o proporcional à duração total do contrato.
- let propDays=terminationYear===admissionYear ? 0 :
-   suspensionEndsInTerminationYear ? returnYearEntitlement :
-   terminationYear===admissionYear+1 ? terminationYearEntitlement : vacAnnual*serviceDays/yearLen;
+ // Férias vencidas: nunca podem ultrapassar o direito anual introduzido.
+// Ex.: 22 dias de direito - 1 dia gozado = 21 dias a pagar.
+const vestedEntitlement=Math.min(vacAnnual, Math.max(0,earnedDays));
+const unusedDays=Math.min(vestedEntitlement, Math.max(0,vestedEntitlement-takenDays));
+
+// Proportional entitlement for the termination year.
+ // For a multi-year contract, this is based on effective service in the year.
+ let propDays=vacAnnual*serviceDays/yearLen;
+
+ // If this is the first calendar year of the contract, don't duplicate the same entitlement.
+ if(adm.slice(0,4)===y) propDays=0;
 
  // If there was a prolonged suspension and termination follows it, art.245(4)
  // creates a special rule tied to service in the year suspension began.
@@ -623,14 +578,13 @@ function calculate(){
    const sy=ss.slice(0,4);
    const specialStart=(adm.slice(0,4)===sy)?adm:sy+'-01-01';
    const specialServiceDays=Math.max(0,days(specialStart,ss)-1);
-   const specialYearLen=daysInYear(sy);
+   const specialYearLen=(Number(sy)%4===0?366:365);
    const specialDays=vacAnnual*specialServiceDays/specialYearLen;
    specialText=` <b>Atenção à regra especial da baixa prolongada:</b> suspensão iniciada em ${sy}; o art. 245.º, n.º 4, exige apuramento próprio das férias/subsídio correspondentes ao tempo de serviço no ano em que começou a suspensão (${num(specialDays)} dias). Este valor deve ser tratado separadamente para evitar dupla contagem.`;
  }
 
  // Days already used from proportional bucket.
  const propBalanceDays=Math.max(0,propDays-propTakenDays);
- const propExcessDays=Math.max(0,propTakenDays-propDays);
 
  // Monetary value per vacation day.
  // Fórmula das férias vencidas não gozadas:
@@ -642,22 +596,18 @@ const vacGross=Math.min(monthly, perDay*unusedDays);
 // Proporcionais: ACT-style formula
 // (vencimento / número de dias do ano) × dias efetivamente trabalhados.
 const propGross=(monthly/yearLen)*serviceDays;
-const propSubGross=suspensionEndsInTerminationYear
-  ? (monthly/vacAnnual)*returnYearEntitlement
-  : propGross;
+const propSubGross=propGross;
 
  // Subsídio de férias vencido e proporcional são rubricas independentes.
  const vestedSubBalance=Math.max(0,vacGross-Math.min(vacGross,vacSubPaid));
  const proportionalSubBalance=Math.max(0,propSubGross-propSubPaid);
- const proportionalSubRefund=Math.max(0,propSubPaid-propSubGross);
  const totalSubGross=vacGross+propSubGross;
  const totalSubBalance=vestedSubBalance+proportionalSubBalance;
 
- // Separar rigorosamente férias vencidas das férias proporcionais.
- // A retribuição das férias já gozadas não é introduzida como pagamento manual.
- // O campo "Férias vencidas não gozadas" NUNCA inclui os proporcionais.
+ // A retribuição das férias já gozadas não é introduzida como valor pago:
+ // o campo foi removido por não ser necessário ao apuramento destas rubricas.
+ // As férias vencidas não gozadas são calculadas autonomamente.
 const vacBalance=vacGross;
-const propVacBalance=propBalanceDays>0 ? perDay*propBalanceDays : 0;
 
  // Salary in termination month: only calendar days outside suspension.
  const month=term.slice(5,7);
@@ -677,45 +627,27 @@ const propVacBalance=propBalanceDays>0 ? perDay*propBalanceDays : 0;
  // que é a base indicada no art. 366.º. As restantes componentes não entram aqui.
  const compensationResult=calculateCompensation(adm,term,baseDiut,contractType,reason);
  const compensation=compensationResult.value;
- const gross=salaryDue+vacBalance+propVacBalance+totalSubBalance+christmas+training.value;
- const grand=gross+compensation-proportionalSubRefund;
+ const gross=salaryDue+vacBalance+propGross+totalSubBalance+christmas+training.value;
+ const grand=gross+compensation;
 
  document.getElementById('earnedDays').textContent=num(earnedDays)+' dias';
  document.getElementById('takenDays').textContent=num(takenDays)+' dias';
- const unusedDaysLabel=document.getElementById('unusedDaysLabel');
- if(vestedExcessDays>0){
-   unusedDaysLabel.textContent='Férias vencidas gozadas em excesso';
-   document.getElementById('unusedDays').textContent=num(vestedExcessDays)+' dias';
- } else {
-   unusedDaysLabel.textContent='Férias vencidas não gozadas';
-   document.getElementById('unusedDays').textContent=num(unusedDays)+' dias';
- }
+ document.getElementById('unusedDays').textContent=num(unusedDays)+' dias';
  document.getElementById('propDays').textContent=num(propDays)+' dias';
  document.getElementById('propTaken').textContent=num(propTakenDays)+' dias';
- const propBalanceLabel=document.getElementById('propBalanceLabel');
- if(propExcessDays>0){
-   propBalanceLabel.textContent='Proporcionais gozados em excesso';
-   document.getElementById('propBalanceDays').textContent=num(propExcessDays)+' dias';
- } else {
-   propBalanceLabel.textContent='Proporcionais ainda devidos';
-   document.getElementById('propBalanceDays').textContent=num(propBalanceDays)+' dias';
- }
+ document.getElementById('propBalanceDays').textContent=num(propBalanceDays)+' dias';
 
  const specialNote=specialText||' Não existe, neste cenário, uma suspensão prolongada a exigir a regra especial do art. 245.º, n.º 4.';
- const proportionalRefundNote = proportionalSubRefund > 0
-   ? '; diferença potencial a devolver: <b>' + eur(proportionalSubRefund) + '</b>'
-   : '';
  document.getElementById('logic').innerHTML=
  `<b>Memória de cálculo:</b><br>
- Período de serviço efetivo no ano da cessação (contagem inclusiva, incluindo o primeiro dia): <b>${serviceStart}</b> a <b>${term}</b> = <b>${num(serviceDays)} dias</b>${has&&ss?' (excluindo '+num(overlapDays(serviceStart,term,ss,se))+' dias de suspensão)':''}.<br>
- <b>Direito a férias discriminado por ano:</b><br>${vacationYearBreakdown}<br>
- Férias vencidas: direito de <b>${num(vestedEntitlement)} dias</b> − <b>${num(takenDays)} dia(s) gozados</b> = <b>${num(unusedDays)} dias</b> por gozar${vestedExcessDays>0?' (foram gozados em excesso <b>'+num(vestedExcessDays)+' dias</b>)':''}.<br>
- Proporcionais do ano: <b>${suspensionEndsInTerminationYear ? '2 × '+num(returnYearMonthCount)+' meses completos após o regresso = '+num(propDays)+' dias de férias' : num(vacAnnual)+' × '+num(serviceDays)+' / '+yearLen+' = '+num(propDays)+' dias de férias'}</b>; ${propTakenDays<=propDays?'menos '+num(propTakenDays)+' dias já gozados = <b>'+num(propBalanceDays)+' dias por gozar</b>':'foram gozados '+num(propTakenDays)+' dias, ou seja, <b>'+num(propExcessDays)+' dias gozados em excesso</b>'}.<br>
+ Período de serviço efetivo no ano da cessação: <b>${serviceStart}</b> a <b>${term}</b> = <b>${num(serviceDays)} dias</b>${has&&ss?' (excluindo '+num(overlapDays(yearStart,term,ss,se))+' dias de suspensão)':''}.<br>
+ Direito de férias relativo a <b>${earnedYear}</b>: <b>${num(vestedEntitlement)} dias</b> − <b>${num(takenDays)} dia(s) gozados</b> = <b>${num(unusedDays)} dias</b> a pagar.<br>
+ Proporcionais relativos a <b>${terminationYear}</b>: <b>${num(vacAnnual)} × ${num(serviceDays)} / ${yearLen} = ${num(propDays)} dias de férias</b>; menos ${num(propTakenDays)} dias já gozados = <b>${num(propBalanceDays)} dias</b>.<br>
  Valor diário das férias vencidas: <b>${eur(monthly)} / ${num(vacAnnual)} = ${eur(perDay)}</b>.<br>
 Proporcionais (ACT): <b>${eur(monthly)} / ${yearLen} × ${num(serviceDays)} dias efetivamente trabalhados = ${eur(propGross)}</b>.<br>
- Retribuição de férias proporcionais ainda por pagar: <b>${num(propBalanceDays)} dias por gozar × ${eur(perDay)} = ${eur(propVacBalance)}</b>.<br>
+ Retribuição de férias proporcional (ACT): <b>${eur(monthly)} / ${yearLen} × ${num(serviceDays)} dias = ${eur(propGross)}</b>.<br>
  Subsídio de férias vencido: <b>${eur(vacGross)}</b> − já pago <b>${eur(vacSubPaid)}</b> = <b>${eur(vestedSubBalance)}</b>.<br>
- Subsídio de férias proporcional devido: <b>${eur(propSubGross)}</b>; já pago <b>${eur(propSubPaid)}</b>; saldo a pagar <b>${eur(proportionalSubBalance)}</b>${proportionalRefundNote}.<br>
+ Subsídio de férias proporcional: <b>${eur(propSubGross)}</b> − já pago <b>${eur(propSubPaid)}</b> = <b>${eur(proportionalSubBalance)}</b>.<br>
  Subsídio de Natal: <b>${num(serviceDays)} / ${yearLen} × ${eur(monthly)} = ${eur(christmas)}</b>.<br>
  <br><b>Formação profissional:</b> ${num(training.totalHours)} h × ${eur(training.hourly)}/h = <b>${eur(training.value)}</b>.<br>
  <b>Compensação / indemnização:</b><br>
@@ -740,9 +672,8 @@ Proporcionais (ACT): <b>${eur(monthly)} / ${yearLen} × ${num(serviceDays)} dias
 
  set('vacBalance',vacBalance);
  set('vacSubBalance',vestedSubBalance);
- set('propVacValue',propVacBalance);
+ set('propVacValue',propGross);
  set('propSubValue',proportionalSubBalance);
- set('propSubRefund',proportionalSubRefund);
  set('christmas',christmas);
  set('gross',gross);
  set('compensation',compensation);
@@ -757,7 +688,30 @@ set('t5',Math.max(0,propSubGross-propSubPaid));
  set('t6',christmas);
  set('t7',compensation);
  set('t8',training.value);
- set('t9', proportionalSubRefund);
+ updateAdmissionYearSummary(adm, monthly);
+}
+
+
+function updateAdmissionYearSummary(adm, monthly){
+ const year=Number(adm.slice(0,4));
+ const start=dateUTC(adm), end=dateUTC(`${year}-12-31`);
+ const contractDays=Math.max(0,Math.floor((end-start)/86400000)+1);
+ const yearDays=(year%4===0&&(year%100!==0||year%400===0))?366:365;
+ const remainingMonths=12-Number(adm.slice(5,7))+1;
+ const completeMonths=Number(adm.slice(8,10))===1?remainingMonths:Math.max(0,remainingMonths-1);
+ const vacationDays=Math.min(20,completeMonths*2);
+ const vacationSub=monthly*contractDays/yearDays;
+ const christmasSub=monthly*contractDays/yearDays;
+ const vacationSubDays=22*contractDays/yearDays;
+ const christmasSubDays=30*contractDays/yearDays;
+ document.getElementById('admissionVacDays').textContent=num(vacationDays)+' dias';
+ document.getElementById('admissionVacFormula').textContent=`2 dias × ${completeMonths} mês(es) completo(s), limitado a 20 dias`;
+ document.getElementById('admissionVacSub').textContent=eur(vacationSub);
+ document.getElementById('admissionVacSubDays').textContent=`Dias proporcionais: ${vacationSubDays.toFixed(3).replace('.',',')} dias`;
+ document.getElementById('admissionChristmas').textContent=eur(christmasSub);
+ document.getElementById('admissionChristmasDays').textContent=`Dias proporcionais: ${christmasSubDays.toFixed(3).replace('.',',')} dias`;
+ document.getElementById('admissionYearLogic').innerHTML=
+  `<b>Ano de admissão: ${year}</b><br>Período considerado: ${adm} a ${year}-12-31 = <b>${contractDays} dias de contrato</b>.<br>Subsídio de férias: 22 × ${contractDays} ÷ ${yearDays} = <b>${vacationSubDays.toFixed(3).replace('.',',')} dias</b>; valor: ${eur(monthly)} × ${contractDays} ÷ ${yearDays} = <b>${eur(vacationSub)}</b>.<br>Subsídio de Natal: 30 × ${contractDays} ÷ ${yearDays} = <b>${christmasSubDays.toFixed(3).replace('.',',')} dias</b>; valor: ${eur(monthly)} × ${contractDays} ÷ ${yearDays} = <b>${eur(christmasSub)}</b>.`;
 }
 
 
@@ -1226,10 +1180,6 @@ function formatContractDuration(admission, termination){
   const end=dateUTC(termination);
   if(end<start) return 'Data de cessação anterior à data de admissão';
 
-  // Contagem inclusiva como na ACT: o dia de admissão também conta.
-  // Somamos um dia ao fim para apresentar a duração civil inclusiva.
-  end.setUTCDate(end.getUTCDate()+1);
-
   let years=end.getUTCFullYear()-start.getUTCFullYear();
   let months=end.getUTCMonth()-start.getUTCMonth();
   let daysPart=end.getUTCDate()-start.getUTCDate();
@@ -1280,8 +1230,9 @@ function resetForm(){
   document.getElementById('compFields').classList.add('hidden');
   document.getElementById('suspBox').classList.add('hidden');
   ['earnedDays','takenDays','unusedDays','propDays','propTaken','propBalanceDays','trainingDueHours','trainingProvidedHours','trainingBalanceHours','trainingHourlyRate','trainingValue','trainingPeriod'].forEach(id=>document.getElementById(id).textContent='—');
-  document.getElementById('unusedDaysLabel').textContent='Férias vencidas não gozadas';
   document.getElementById('logic').textContent='Preencha os dados do contrato e clique em "Calcular acerto".';
+  ['earnedDaysLabel','takenDaysLabel','unusedDaysLabel','propDaysLabel','propTakenLabel','propBalanceLabel'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=({earnedDaysLabel:'Férias vencidas (direito)',takenDaysLabel:'Férias vencidas já gozadas',unusedDaysLabel:'Férias vencidas não gozadas',propDaysLabel:'Férias proporcionais do ano',propTakenLabel:'Proporcionais já gozados',propBalanceLabel:'Proporcionais ainda devidos'})[id];});
+  document.getElementById('t2Label').textContent='Férias vencidas não gozadas'; document.getElementById('t2Obs').textContent='Direito adquirido no ano anterior ao da cessação'; document.getElementById('t4Label').textContent='Férias proporcionais'; document.getElementById('t4Obs').textContent='Direito relativo ao trabalho prestado no ano da cessação';
   document.getElementById('contractDuration').textContent='Duração: —';
   ['salaryDue','vacBalance','vacSubBalance','propVacValue','propSubValue','christmas','gross','compensation','grand','t1','t2','t3','t4','t5','t6','t7','t8','trainingValueSummary'].forEach(id=>document.getElementById(id).textContent='—');
   document.getElementById('compObservation').textContent='Selecione o motivo da cessação';
